@@ -1,0 +1,42 @@
+{
+  "title": "Jika Bumi Berhenti Berputar Selama 5 Saat?",
+  "format": "9:16",
+  "seconds": 43,
+  "shots": [
+    {
+      "time": "0-4",
+      "graphic": "Earth hook",
+      "asset": {
+        "kind": "code"
+      }
+    },
+    {
+      "time": "4-10",
+      "graphic": "3D rotation explainer",
+      "asset": {
+        "kind": "code"
+      }
+    },
+    {
+      "time": "10-19",
+      "graphic": "City and inertia",
+      "asset": {
+        "kind": "code"
+      }
+    },
+    {
+      "time": "19-31",
+      "graphic": "Atmosphere and ocean",
+      "asset": {
+        "kind": "code"
+      }
+    },
+    {
+      "time": "31-43",
+      "graphic": "Channel end card",
+      "asset": {
+        "kind": "code"
+      }
+    }
+  ]
+}
