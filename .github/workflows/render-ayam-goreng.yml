@@ -1,0 +1,37 @@
+name: Render AYAM GORENG Short
+on:
+  push:
+    paths:
+      - 'projects/ayam-goreng/video-001/**'
+      - '.github/workflows/render-ayam-goreng.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg and Malay TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --break-system-packages edge-tts
+      - name: Render GSAP animation to MP4
+        run: npx --yes hyperframes@0.8.181 render projects/ayam-goreng/video-001 -o video-silent.mp4 -q high -w 2
+      - name: Create Malay narration
+        run: edge-tts --voice ms-MY-OsmanNeural --rate=-5% --text "$NARRATION" --write-media narration.mp3
+        env:
+          NARRATION: "Bayangkan… Bumi tiba-tiba berhenti berputar selama lima saat. Sebenarnya, kita semua sedang bergerak bersama Bumi, walaupun kita tak rasa. Kalau putaran Bumi berhenti secara mengejut, objek dan udara tak semestinya berhenti serentak. Inersia akan memainkan peranan. Pergerakan atmosfera dan lautan juga boleh berubah. Tetapi kesan tepatnya bergantung pada bagaimana Bumi berhenti — sesuatu yang bukan senario realistik untuk berlaku secara tiba-tiba. Nasib baik, Bumi tak ada suis pause. Follow AYAM GORENG untuk lagi fakta yang buat kau fikir dua kali!"
+      - name: Mix narration and sound bed with FFmpeg
+        run: |
+          ffmpeg -y -i video-silent.mp4 -i narration.mp3 -f lavfi -i "sine=frequency=55:duration=43" -filter_complex "[1:a]volume=1.0,afade=t=in:st=0:d=1,afade=t=out:st=39:d=4[v];[2:a]volume=0.035,lowpass=f=120,afade=t=in:st=0:d=3,afade=t=out:st=39:d=4[b];[v][b]amix=inputs=2:duration=longest:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart AYAM-GORENG-VIDEO-001.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AYAM-GORENG-VIDEO-001
+          path: AYAM-GORENG-VIDEO-001.mp4
+          retention-days: 14
