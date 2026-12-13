@@ -31,7 +31,7 @@ jobs:
         run: python3 projects/ayam-goreng/video-002/audio_design.py
       - name: Mix narration, music and sound effects
         run: |
-          ffmpeg -y -i video-silent.mp4 -i narration.mp3 -i projects/ayam-goreng/video-002/audio-design.wav -filter_complex "[1:a]volume=1.0,highpass=f=90,acompressor=threshold=0.12:ratio=2.5:attack=15:release=180,afade=t=in:st=0:d=0.5,afade=t=out:st=39:d=4[voice];[2:a]volume=0.82,afade=t=in:st=0:d=0.5,afade=t=out:st=40:d=3[music];[voice][music]amix=inputs=2:duration=longest:dropout_transition=2,alimiter=limit=0.92[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart AYAM-GORENG-VIDEO-002.mp4
+          ffmpeg -y -i video-silent.mp4 -i narration.mp3 -i audio-design.wav -filter_complex "[1:a]volume=1.0,highpass=f=90,acompressor=threshold=0.12:ratio=2.5:attack=15:release=180,afade=t=in:st=0:d=0.5,afade=t=out:st=39:d=4[voice];[2:a]volume=0.82,afade=t=in:st=0:d=0.5,afade=t=out:st=40:d=3[music];[voice][music]amix=inputs=2:duration=longest:dropout_transition=2,alimiter=limit=0.92[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart AYAM-GORENG-VIDEO-002.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: AYAM-GORENG-VIDEO-002
