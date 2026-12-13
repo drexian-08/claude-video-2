@@ -1,0 +1,33 @@
+{
+  "title": "Kenapa Kapal Terbang Tak Terus Jatuh Bila Enjin Mati?",
+  "format": "9:16",
+  "seconds": 43,
+  "shots": [
+    {
+      "time": "0-5",
+      "graphic": "Airliner hook in dramatic sky"
+    },
+    {
+      "time": "5-13",
+      "graphic": "Wing cross-section and airflow lift diagram"
+    },
+    {
+      "time": "13-22",
+      "graphic": "Gliding aircraft after thrust loss"
+    },
+    {
+      "time": "22-34",
+      "graphic": "Emergency glide procedure concept"
+    },
+    {
+      "time": "34-43",
+      "graphic": "Aircraft hero end card"
+    }
+  ],
+  "production_notes": [
+    "1080x1920, 30fps",
+    "GSAP deterministic seekable timeline",
+    "Malay narration via Edge TTS ms-MY-OsmanNeural",
+    "Scientific explanation: engine-out does not mean immediate fall; aircraft can glide if airspeed and control are maintained."
+  ]
+}
