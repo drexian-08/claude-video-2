@@ -14,3 +14,7 @@ Pernah tak, baru sahaja nak terlelap, tiba-tiba badan tersentak macam sedang jat
 ## Caption
 Pernah rasa macam jatuh dari katil padahal baru nak tidur? Itu mungkin hypnic jerk! 😴
 #AyamGoreng #FaktaSains #Tidur #HypnicJerk #FaktaMenarik #Shorts
+
+
+## Production audio standard
+Original 132 BPM energetic electronic beat with punchy kick/snare, bright synth bass and rhythmic hats. Sidechain ducking under Malay narration; scene-specific impacts, risers, whooshes and chimes are mixed into the final audio. This is a mandatory part of the render, not an optional add-on.
