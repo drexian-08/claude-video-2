@@ -1,12 +1,5 @@
 {
-  "version": 1,
-  "compositions": [
-    {
-      "id": "main",
-      "width": 1080,
-      "height": 1920,
-      "duration": 43,
-      "fps": 30
-    }
-  ]
+  "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+  "paths": { "blocks": "compositions", "components": "compositions/components", "assets": "assets" },
+  "media": { "autoProxy": true }
 }
