@@ -1,0 +1,37 @@
+name: Render AYAM GORENG Video 002
+on:
+  push:
+    paths:
+      - 'projects/ayam-goreng/video-002/**'
+      - '.github/workflows/render-ayam-goreng-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg and Malay TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --break-system-packages edge-tts
+      - name: Render GSAP animation to MP4
+        run: npx --yes hyperframes@0.8.181 render projects/ayam-goreng/video-002 -o video-silent.mp4 -q high -w 2
+      - name: Create Malay narration
+        run: edge-tts --voice ms-MY-OsmanNeural --rate=-5% --text "$NARRATION" --write-media narration.mp3
+        env:
+          NARRATION: "Pernah terfikir, kalau enjin kapal terbang tiba-tiba mati, adakah pesawat terus menjunam? Sebenarnya, tidak semestinya. Selagi pesawat masih bergerak melalui udara, sayapnya boleh menghasilkan daya angkat. Bentuk sayap dan aliran udara membantu mengimbangi berat pesawat. Tanpa tujahan enjin, pesawat akan kehilangan kelajuan dan ketinggian secara beransur-ansur, lalu meluncur ke hadapan. Juruterbang dilatih untuk mengendalikan keadaan kecemasan dan mencari tempat mendarat yang sesuai. Jadi, enjin memang penting untuk memberi tujahan, tetapi sayaplah yang membantu pesawat kekal di udara. Follow AYAM GORENG untuk lagi fakta menarik!"
+      - name: Mix narration and sound bed with FFmpeg
+        run: |
+          ffmpeg -y -i video-silent.mp4 -i narration.mp3 -f lavfi -i "sine=frequency=72:duration=43" -filter_complex "[1:a]volume=1.0,afade=t=in:st=0:d=1,afade=t=out:st=39:d=4[v];[2:a]volume=0.025,lowpass=f=150,afade=t=in:st=0:d=2,afade=t=out:st=39:d=4[b];[v][b]amix=inputs=2:duration=longest:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart AYAM-GORENG-VIDEO-002.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AYAM-GORENG-VIDEO-002
+          path: AYAM-GORENG-VIDEO-002.mp4
+          retention-days: 14
