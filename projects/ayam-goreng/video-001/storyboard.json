@@ -38,5 +38,11 @@
         "kind": "code"
       }
     }
+  ],
+  "production_notes": [
+    "Vertical 1080x1920 at 30fps",
+    "GSAP timeline is deterministic and seekable for frame-accurate rendering",
+    "Malay narration generated with Edge TTS",
+    "Final MP4 encoded and muxed with FFmpeg in GitHub Actions"
   ]
 }
