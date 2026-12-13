@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "compositions": [
+    {
+      "id": "main",
+      "width": 1080,
+      "height": 1920,
+      "duration": 43,
+      "fps": 30
+    }
+  ]
+}
