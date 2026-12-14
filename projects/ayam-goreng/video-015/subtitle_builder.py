@@ -19,7 +19,7 @@ for block in blocks:
   dur=(b-a)*weight/total
   words.append({'t':round(cur,3),'end':round(cur+dur,3),'w':w})
   cur+=dur
-with open('subtitle-data.js','w',encoding='utf-8') as f:f.write('window.SUBTITLE_WORDS='+json.dumps(words,ensure_ascii=False)+';')
+with open('projects/ayam-goreng/video-015/subtitle-data.js','w',encoding='utf-8') as f:f.write('window.SUBTITLE_WORDS='+json.dumps(words,ensure_ascii=False)+';')
 # short, soft pop/click on every word entrance; mixed as its own track
 sr=48000;n=sr*43;buf=array('h',[0])*n
 for item in words:
