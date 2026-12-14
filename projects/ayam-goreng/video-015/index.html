@@ -11,8 +11,15 @@
 <div class="brand-intro" id="brandIntro"><div class="brand-emblem">AG</div><h2>AYAM GORENG</h2><p>FAKTA • SAINS • MISTERI • DAN LAIN-LAIN</p></div>
 <div class="brand-outro" id="brandOutro"><div class="brand-emblem">AG</div><h2>AYAM GORENG</h2><p>VIDEO MENARIK? JUMPA LAGI!</p><div class="subscribe">JANGAN LUPA SUBSCRIBE</div></div>
 <script>
-const S=STUDIO,els=[...document.querySelectorAll('.scene')],ranges=[[0,7],[7,15],[15,23],[23,32],[32,40]];
-S.play(t=>{els.forEach((e,i)=>{let[a,b]=ranges[i],fi=S.seg(t,a,.65,'power3.out'),fo=1-S.seg(t,b-.65,.65,'power2.in');e.style.opacity=Math.max(0,Math.min(fi,fo));e.style.transform='translateY('+((1-fi)*20)+'px)'});
-const intro=document.getElementById('brandIntro'),outro=document.getElementById('brandOutro');let v=Math.max(0,Math.min(1,S.seg(t,0,.35)*(1-S.seg(t,2.05,.45))));intro.style.opacity=v;intro.style.transform='scale('+(0.96+0.04*S.seg(t,0,.8))+')';v=S.seg(t,39.9,.55);outro.style.opacity=v;outro.style.transform='scale('+(0.97+0.03*v)+')';
-const moon=document.getElementById('moon0');if(moon)moon.style.transform='rotate('+t*2+'deg)';const earth=document.getElementById('earth2');if(earth)earth.style.transform='rotate('+t*9+'deg)';const tide=document.getElementById('tide');if(tide)tide.style.transform='scaleY('+(0.85+0.15*Math.sin(t*1.4))+')';const cues=window.SUBTITLE_WORDS||[];let idx=-1;for(let q=0;q<cues.length;q++){if(t>=cues[q].t&&t<cues[q].end){idx=q;break}}const ov=document.getElementById('subtitleOverlay'),ow=document.getElementById('subtitleWords');if(idx>=0){let base=Math.floor(idx/6)*6,group=cues.slice(base,Math.min(base+6,cues.length));ow.innerHTML=group.map((c,j)=>'<span class="subtitle-word '+(base+j===idx?'active':'')+'">'+c.w.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</span>').join('');ov.style.opacity='1';ov.style.transform='translateY(0) scale(1)'}else{ov.style.opacity='0';ov.style.transform='translateY(24px) scale(.94)'}},{loop:false});
+(function(){
+const scenes=[...document.querySelectorAll('.scene')],ranges=[[0,7],[7,15],[15,23],[23,32],[32,40]];
+function draw(t){
+scenes.forEach((e,i)=>{let[a,b]=ranges[i],fi=Math.max(0,Math.min(1,(t-a)/.65)),fo=1-Math.max(0,Math.min(1,(t-(b-.65))/.65));e.style.opacity=Math.max(0,Math.min(fi,fo));e.style.transform='translateY('+((1-fi)*20)+'px)'});
+const intro=document.getElementById('brandIntro'),outro=document.getElementById('brandOutro');let v=Math.max(0,Math.min(1,t/.35))*(1-Math.max(0,Math.min(1,(t-2.05)/.45)));intro.style.opacity=v;intro.style.transform='scale('+(0.96+0.04*Math.max(0,Math.min(1,t/.8)))+')';v=Math.max(0,Math.min(1,(t-39.9)/.55));outro.style.opacity=v;outro.style.transform='scale('+(0.97+0.03*v)+')';
+const moon=document.getElementById('moon0');if(moon)moon.style.transform='rotate('+t*2+'deg)';const earth=document.getElementById('earth2');if(earth)earth.style.transform='rotate('+t*9+'deg)';const tide=document.getElementById('tide');if(tide)tide.style.transform='scaleY('+(0.85+0.15*Math.sin(t*1.4))+')';
+const cues=window.SUBTITLE_WORDS||[];let idx=-1;for(let q=0;q<cues.length;q++){if(t>=cues[q].t&&t<cues[q].end){idx=q;break}}
+const ov=document.getElementById('subtitleOverlay'),ow=document.getElementById('subtitleWords');if(idx>=0){let base=Math.floor(idx/6)*6,group=cues.slice(base,Math.min(base+6,cues.length));ow.innerHTML=group.map((c,j)=>'<span class="subtitle-word '+(base+j===idx?'active':'')+'">'+String(c.w).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</span>').join('');ov.style.opacity='1';ov.style.transform='translateY(0) scale(1)'}else{ov.style.opacity='0';ov.style.transform='translateY(24px) scale(.94)'}
+}
+const clock={t:0},tl=gsap.timeline({paused:true});tl.to(clock,{t:43,duration:43,ease:'none',onUpdate:()=>draw(clock.t)});window.__timelines=window.__timelines||{};window.__timelines.main=tl;draw(0);
+})();
 </script></body></html>
