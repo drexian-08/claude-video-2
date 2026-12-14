@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import math,random,wave
 from array import array
-SR=48000;D=55;N=SR*D;r=random.Random(33017);o=array('h');P=2*math.pi;b=60/132
-events=[(.2,'impact',.9),(7,'water',.9),(14,'whoosh',.8),(21,'deep',.9),(28,'night',.8),(35,'whoosh',.8),(50,'impact',.6)]
+SR=48000;D=67;N=SR*D;r=random.Random(33017);o=array('h');P=2*math.pi;b=60/132
+events=[(.2,'impact',.9),(7,'water',.9),(14,'whoosh',.8),(21,'deep',.9),(28,'night',.8),(35,'whoosh',.8),(62,'impact',.6)]
 for n in range(N):
  t=n/SR;beat=t/b;phase=t%b;m=0.
  if phase<.18:m+=.40*math.sin(P*(48+85*math.exp(-phase*26))*phase)*math.exp(-phase*15)
