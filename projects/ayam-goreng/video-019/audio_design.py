@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-import math,random,wave
+import math,random,wave,os
 from array import array
-SR=48000;D=58;N=SR*D;r=random.Random(18019);o=array('h');P=2*math.pi;b=60/118
+SR=48000;D=float(os.getenv('VIDEO_DURATION','70'));N=int(SR*D);r=random.Random(18019);o=array('h');P=2*math.pi;b=60/118
 events=[(.2,'impact',.9),(8,'whoosh',.8),(17,'soft',.8),(27,'whoosh',.8),(38,'impact',.7),(50,'soft',.5)]
 for n in range(N):
  t=n/SR;beat=t/b;phase=t%b;m=0.
