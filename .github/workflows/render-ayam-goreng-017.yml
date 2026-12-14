@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - 'projects/ayam-goreng/video-017/**'
-      - '.github/workflows/render-ayam-goreng-016.yml'
+      - '.github/workflows/render-ayam-goreng-017.yml'
   workflow_dispatch:
 permissions:
   contents: read
