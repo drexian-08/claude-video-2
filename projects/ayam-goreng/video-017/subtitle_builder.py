@@ -37,7 +37,7 @@ for i,item in enumerate(words):
   else:parts.append(r'{\c&H00FFFFFF&}'+safe+r'{\rDefault}')
  events.append(f'Dialogue: 0,{ass_time(item["t"])},{ass_time(item["end"])},Default,,0,0,0,,{{\\an2\\pos(540,1580)}}'+' '.join(parts))
 with open('projects/ayam-goreng/video-017/subtitles.ass','w',encoding='utf-8') as f:f.write(header+'\n'.join(events)+'\n')
-sr=48000;n=sr*55;buf=array('h',[0])*n
+sr=48000;n=sr*67;buf=array('h',[0])*n
 for item in words:
  start=int(item['t']*sr)
  for j in range(int(.045*sr)):
