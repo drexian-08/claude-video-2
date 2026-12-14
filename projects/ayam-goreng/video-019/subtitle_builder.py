@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import re,wave,math
+import re,wave,math,os
 from array import array
 def ts(s):
  h,m,rest=s.split(':');sec,ms=rest.split(',');return int(h)*3600+int(m)*60+int(sec)+int(ms)/1000
@@ -36,7 +36,7 @@ for base in range(0,len(words),4):
   parts.append(r'{\c&H00FFFFFF&'+f'\\t({a},{a+1},\\c&H0000B5FF&)'+f'\\t({b},{b+1},\\c&H00FFFFFF&)'+f'\\t({a},{a+110},\\fscx118\\fscy118)'+f'\\t({a+110},{a+220},\\fscx100\\fscy100)'+r'}'+w)
  events.append(f'Dialogue: 0,{at(start)},{at(end)},Default,,0,0,0,,{{\\an2\\pos(540,1580)}}'+' '.join(parts))
 with open('projects/ayam-goreng/video-019/subtitles.ass','w',encoding='utf-8') as f:f.write(header+'\n'.join(events)+'\n')
-sr=48000;n=sr*58;buf=array('h',[0])*n
+sr=48000;n=int(sr*float(os.getenv('VIDEO_DURATION','70')));buf=array('h',[0])*n
 for q in words:
  st=int(q['t']*sr)
  for j in range(int(.045*sr)):
