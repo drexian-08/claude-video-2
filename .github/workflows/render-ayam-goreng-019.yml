@@ -25,14 +25,14 @@ jobs:
         run: |
           edge-tts --voice ms-MY-OsmanNeural --rate=+7% --text "$NARRATION" --write-media narration.mp3 --write-subtitles narration.srt
           python3 - <<'PY'
-import re,math,os
-p='narration.srt'; s=open(p,encoding='utf-8').read(); ends=re.findall(r'-->\s*(\d{2}:\d{2}:\d{2},\d{3})',s)
-def sec(x):
- h,m,z=x.split(':'); q,ms=z.split(','); return int(h)*3600+int(m)*60+int(q)+int(ms)/1000
-voice_end=max(map(sec,ends)); outro=math.ceil(voice_end+1.5); duration=outro+6
-path='projects/ayam-goreng/video-019/index.html'; html=open(path,encoding='utf-8').read(); html=html.replace('data-duration="70"',f'data-duration="{duration}"').replace('D=70;const OUTRO=64',f'D={duration};const OUTRO={outro}').replace('[40,64]',f'[40,{outro-0.5}]'); open(path,'w',encoding='utf-8').write(html)
-with open(os.environ['GITHUB_ENV'],'a') as f: f.write(f'VIDEO_DURATION={duration}\nOUTRO_START={outro}\nVOICE_END={voice_end:.3f}\n')
-print(f'Voice ends at {voice_end:.2f}s; outro starts at {outro}s; video ends at {duration}s')
+          import re,math,os
+          p='narration.srt'; s=open(p,encoding='utf-8').read(); ends=re.findall(r'-->\s*(\d{2}:\d{2}:\d{2},\d{3})',s)
+          def sec(x):
+           h,m,z=x.split(':'); q,ms=z.split(','); return int(h)*3600+int(m)*60+int(q)+int(ms)/1000
+          voice_end=max(map(sec,ends)); outro=math.ceil(voice_end+1.5); duration=outro+6
+          path='projects/ayam-goreng/video-019/index.html'; html=open(path,encoding='utf-8').read(); html=html.replace('data-duration="70"',f'data-duration="{duration}"').replace('D=70;const OUTRO=64',f'D={duration};const OUTRO={outro}').replace('[40,64]',f'[40,{outro-0.5}]'); open(path,'w',encoding='utf-8').write(html)
+          with open(os.environ['GITHUB_ENV'],'a') as f: f.write(f'VIDEO_DURATION={duration}\nOUTRO_START={outro}\nVOICE_END={voice_end:.3f}\n')
+          print(f'Voice ends at {voice_end:.2f}s; outro starts at {outro}s; video ends at {duration}s')
 PY
           python3 projects/ayam-goreng/video-019/subtitle_builder.py
         env:
