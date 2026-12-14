@@ -33,7 +33,7 @@ jobs:
           path='projects/ayam-goreng/video-019/index.html'; html=open(path,encoding='utf-8').read(); html=html.replace('data-duration="70"',f'data-duration="{duration}"').replace('D=70;const OUTRO=64',f'D={duration};const OUTRO={outro}').replace('[40,64]',f'[40,{outro-0.5}]'); open(path,'w',encoding='utf-8').write(html)
           with open(os.environ['GITHUB_ENV'],'a') as f: f.write(f'VIDEO_DURATION={duration}\nOUTRO_START={outro}\nVOICE_END={voice_end:.3f}\n')
           print(f'Voice ends at {voice_end:.2f}s; outro starts at {outro}s; video ends at {duration}s')
-PY
+          PY
           python3 projects/ayam-goreng/video-019/subtitle_builder.py
         env:
           NARRATION: "Pernah tak kamu tertanya-tanya, kenapa langit pada waktu siang kelihatan biru? Sebenarnya, cahaya matahari yang nampak putih mengandungi pelbagai warna. Setiap warna mempunyai panjang gelombang yang berbeza. Apabila cahaya memasuki atmosfera bumi, ia bertemu molekul gas yang sangat kecil. Molekul udara ini menyerakkan cahaya ke pelbagai arah. Cahaya biru mempunyai panjang gelombang lebih pendek, jadi ia diserakkan jauh lebih kuat berbanding cahaya merah. Sebab itulah cahaya biru datang dari seluruh arah langit dan menjadikan langit kelihatan biru kepada mata kita. Fenomena ini dikenali sebagai penyerakan Rayleigh. Tetapi ketika matahari terbit atau terbenam, cahaya melalui lapisan atmosfera yang lebih tebal. Banyak cahaya biru telah tersebar keluar daripada laluan terus ke mata kita. Maka warna merah dan jingga menjadi lebih jelas. Jadi, langit biru bukan kerana laut memantulkan warnanya. Ia berlaku kerana cahaya matahari berinteraksi dengan atmosfera bumi."
