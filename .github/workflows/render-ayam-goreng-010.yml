@@ -1,0 +1,43 @@
+name: Render AYAM GORENG Video 010
+on:
+  push:
+    paths:
+      - 'projects/ayam-goreng/video-010/**'
+      - '.github/workflows/render-ayam-goreng-010.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg and Malay TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --break-system-packages edge-tts
+      - name: Render cinematic GSAP animation
+        run: npx --yes hyperframes@0.8.181 render projects/ayam-goreng/video-010 -o video-silent.mp4 -q high -w 2
+      - name: Create Malay narration
+        run: edge-tts --voice ms-MY-OsmanNeural --rate=+9% --text "$NARRATION" --write-media narration.mp3
+        env:
+          NARRATION: "Bayangkan Matahari tiba-tiba hilang selama lapan minit. Adakah Bumi terus menjadi gelap? Sebenarnya tidak. Cahaya Matahari mengambil masa kira-kira lapan minit dua puluh saat untuk sampai ke Bumi. Jadi, kita masih akan melihat Matahari seperti biasa buat sementara waktu. Apabila cahaya terakhir tiba, langit akan menjadi gelap. Tetapi bukan cahaya sahaja yang mempunyai kelewatan. Perubahan graviti juga bergerak pada kelajuan cahaya. Bumi akan terus mengikut orbitnya seketika, kemudian bergerak hampir lurus jika tarikan Matahari benar-benar tiada. Jika Matahari muncul semula selepas lapan minit, cahayanya mengambil masa lagi untuk sampai kepada kita. Selepas itu, Bumi kembali menerima cahaya dan tarikan graviti. Ini eksperimen fikiran, tetapi ia menunjukkan betapa pentingnya Matahari kepada sistem suria."
+      - name: Generate music and sound effects
+        run: python3 projects/ayam-goreng/video-010/audio_design.py
+      - name: Mix narration with ducked music
+        run: |
+          ffmpeg -y -i video-silent.mp4 -i narration.mp3 -i audio-design.wav -filter_complex "[1:a]volume=1.15,highpass=f=90,acompressor=threshold=0.10:ratio=3:attack=10:release=160,afade=t=in:st=0:d=0.25,afade=t=out:st=39:d=4[voice];[voice]asplit=2[voiceout][sidechain];[2:a]volume=1.25[musicin];[musicin][sidechain]sidechaincompress=threshold=0.025:ratio=5:attack=20:release=350:makeup=2[ducked];[ducked]afade=t=in:st=0:d=0.3,afade=t=out:st=40:d=3[music];[voiceout][music]amix=inputs=2:duration=longest:dropout_transition=2,alimiter=limit=0.92[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart AYAM-GORENG-VIDEO-010.mp4
+      - name: Validate final MP4
+        run: |
+          test -s AYAM-GORENG-VIDEO-010.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of default=noprint_wrappers=1 AYAM-GORENG-VIDEO-010.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AYAM-GORENG-VIDEO-010
+          path: AYAM-GORENG-VIDEO-010.mp4
+          retention-days: 14
