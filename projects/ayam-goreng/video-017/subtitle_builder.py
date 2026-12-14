@@ -29,27 +29,25 @@ Style: Default,Arial,54,&H00FFFFFF,&H0000A5FF,&H00101018,&HB9000000,-1,0,0,0,100
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 '''
 events=[]
-# Render one ASS dialogue per four-word caption group instead of repeating
-# the same four words once for every active word. This greatly reduces
-# libass work while preserving timed orange-word emphasis and pop animation.
+# One dialogue per four-word group keeps libass rendering efficient.
 for base in range(0,len(words),4):
  group=words[base:min(base+4,len(words))]
  line_start=group[0]['t']; line_end=group[-1]['end']
  parts=[]
  for item in group:
-  safe=item['w'].replace('\\\\','\\\\\\\\').replace('{','\\\\{').replace('}','\\\\}')
+  safe=item['w'].replace('\\','\\\\').replace('{','\\{').replace('}','\\}')
   a=max(0,round((item['t']-line_start)*1000))
   b=max(a+1,round((item['end']-line_start)*1000))
   pop_end=a+110; settle_end=a+220
   parts.append(
-   r'{\\c&H00FFFFFF&'
-   +f'\\\\t({a},{a+1},\\\\c&H0000B5FF&)'
-   +f'\\\\t({b},{b+1},\\\\c&H00FFFFFF&)'
-   +f'\\\\t({a},{pop_end},\\\\fscx118\\\\fscy118)'
-   +f'\\\\t({pop_end},{settle_end},\\\\fscx100\\\\fscy100)'
+   r'{\c&H00FFFFFF&'
+   +f'\t({a},{a+1},\c&H0000B5FF&)'
+   +f'\t({b},{b+1},\c&H00FFFFFF&)'
+   +f'\t({a},{pop_end},\fscx118\fscy118)'
+   +f'\t({pop_end},{settle_end},\fscx100\fscy100)'
    +r'}'+safe
   )
- events.append(f'Dialogue: 0,{ass_time(line_start)},{ass_time(line_end)},Default,,0,0,0,,{{\\\\an2\\\\pos(540,1580)}}'+' '.join(parts))
+ events.append(f'Dialogue: 0,{ass_time(line_start)},{ass_time(line_end)},Default,,0,0,0,,{{\an2\pos(540,1580)}}'+' '.join(parts))
 with open('projects/ayam-goreng/video-017/subtitles.ass','w',encoding='utf-8') as f:f.write(header+'\n'.join(events)+'\n')
 sr=48000;n=sr*67;buf=array('h',[0])*n
 for item in words:
