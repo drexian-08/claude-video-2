@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - 'projects/ayam-goreng/video-020/**'
-      - '.github/workflows/render-ayam-goreng-019.yml'
+      - '.github/workflows/render-ayam-goreng-020.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,7 +36,7 @@ jobs:
           PY
           python3 projects/ayam-goreng/video-020/subtitle_builder.py
         env:
-          NARRATION: "Pernah tak kamu tertanya-tanya, kenapa Pernah tak kamu menguap, kemudian orang sebelah pun ikut menguap? Kenapa sebenarnya kita menguap? Menguap ialah satu refleks semula jadi yang melibatkan otak, saraf, otot muka dan rahang. Semasa menguap, mulut terbuka luas, kita menarik nafas panjang, kemudian menghembus nafas semula. Ia sering berlaku apabila kita mengantuk, letih atau sedang beralih antara keadaan berjaga dan rehat. Tetapi menguap bukan semestinya kerana kekurangan oksigen. Penjelasan itu sebenarnya tidak disokong oleh bukti saintifik yang kuat. Ada kajian mencadangkan menguap mungkin membantu mengawal suhu otak, tetapi fungsi tepatnya masih dikaji. Satu lagi perkara pelik ialah menguap boleh berjangkit. Melihat, mendengar atau membaca tentang menguap pun boleh membuatkan sesetengah orang ikut menguap. Fenomena ini dikaitkan dengan perhatian dan hubungan sosial, tetapi saintis masih mengkaji sebab sebenarnya. Jadi, menguap bukan sekadar tanda mengantuk. Ia ialah refleks kompleks yang masih menyimpan banyak persoalan."
+          NARRATION: "Pernah tak kamu menguap, kemudian orang sebelah pun ikut menguap? Kenapa sebenarnya kita menguap? Menguap ialah satu refleks semula jadi yang melibatkan otak, saraf, otot muka dan rahang. Semasa menguap, mulut terbuka luas, kita menarik nafas panjang, kemudian menghembus nafas semula. Ia sering berlaku apabila kita mengantuk, letih atau sedang beralih antara keadaan berjaga dan rehat. Tetapi menguap bukan semestinya kerana kekurangan oksigen. Penjelasan itu sebenarnya tidak disokong oleh bukti saintifik yang kuat. Ada kajian mencadangkan menguap mungkin membantu mengawal suhu otak, tetapi fungsi tepatnya masih dikaji. Satu lagi perkara pelik ialah menguap boleh berjangkit. Melihat, mendengar atau membaca tentang menguap pun boleh membuatkan sesetengah orang ikut menguap. Fenomena ini dikaitkan dengan perhatian dan hubungan sosial, tetapi saintis masih mengkaji sebab sebenarnya. Jadi, menguap bukan sekadar tanda mengantuk. Ia ialah refleks kompleks yang masih menyimpan banyak persoalan."
       - name: Render cinematic GSAP animation
         run: npx --yes hyperframes@0.8.181 render projects/ayam-goreng/video-020 -o video-silent.mp4 -q high -w 2
       - name: Generate music and scene sound effects
